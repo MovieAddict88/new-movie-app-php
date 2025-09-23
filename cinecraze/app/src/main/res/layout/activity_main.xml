@@ -21,8 +21,8 @@
 
     </com.google.android.material.appbar.AppBarLayout>
 
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/view_pager"
+    <FrameLayout
+        android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
@@ -35,13 +35,39 @@
         android:background="@color/white"
         android:elevation="8dp"
         android:orientation="horizontal"
-        android:padding="12dp"
-        app:bnl_menuResource="@menu/navigation_menu"
-        app:bnl_iconSize="24dp"
-        app:bnl_textSize="14sp"
-        app:bnl_colorActive="@color/purple_500"
-        app:bnl_colorInactive="@color/black"
-        app:bnl_textAppearance="@style/TextAppearance.AppCompat.Body1"
-        app:bnl_mode="inside" />
+        android:padding="12dp">
+
+        <com.gauravk.bubblenavigation.BubbleToggleView
+            android:id="@+id/nav_movies"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:bt_active="true"
+            app:bt_colorActive="@color/purple_500"
+            app:bt_colorInactive="@color/black"
+            app:bt_icon="@android:drawable/ic_media_play"
+            app:bt_title="Movies" />
+
+        <com.gauravk.bubblenavigation.BubbleToggleView
+            android:id="@+id/nav_series"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:bt_colorActive="@color/purple_500"
+            app:bt_colorInactive="@color/black"
+            app:bt_icon="@android:drawable/ic_menu_slideshow"
+            app:bt_title="Series" />
+
+        <com.gauravk.bubblenavigation.BubbleToggleView
+            android:id="@+id/nav_live_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:bt_colorActive="@color/purple_500"
+            app:bt_colorInactive="@color/black"
+            app:bt_icon="@android:drawable/ic_menu_camera"
+            app:bt_title="Live TV" />
+
+    </com.gauravk.bubblenavigation.BubbleNavigationLinearView>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
