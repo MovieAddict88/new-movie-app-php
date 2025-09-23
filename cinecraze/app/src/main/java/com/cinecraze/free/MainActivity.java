@@ -3,37 +3,19 @@ package com.cinecraze.free;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 
-import com.cinecraze.free.adapters.MainRecyclerAdapter;
-import com.cinecraze.free.models.Category;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import android.content.Intent;
-import android.view.Menu;
-import android.view.MenuItem;
-
-import androidx.appcompat.widget.SearchView;
-import androidx.appcompat.widget.Toolbar;
-import androidx.recyclerview.widget.RecyclerView;
-
-import com.cinecraze.free.adapters.MainRecyclerAdapter;
-import com.cinecraze.free.models.Category;
-import androidx.viewpager.widget.ViewPager;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-
 import com.cinecraze.free.adapters.ViewPagerAdapter;
 import com.gauravk.bubblenavigation.BubbleNavigationLinearView;
 import com.gauravk.bubblenavigation.listener.BubbleNavigationChangeListener;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.interstitial.InterstitialAd;
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
+
+import androidx.appcompat.widget.Toolbar;
+import androidx.viewpager.widget.ViewPager;
+import android.view.Menu;
+import android.view.MenuItem;
+import androidx.appcompat.widget.SearchView;
+import android.content.Intent;
 
 public class MainActivity extends AppCompatActivity {
 

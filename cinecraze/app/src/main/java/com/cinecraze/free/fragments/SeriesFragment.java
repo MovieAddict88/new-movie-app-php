@@ -18,14 +18,8 @@ import com.cinecraze.free.adapters.ItemRecyclerAdapter;
 import com.cinecraze.free.models.ContentResponse;
 import com.cinecraze.free.models.Entry;
 import com.cinecraze.free.network.ApiClient;
-import android.widget.Toast;
-
-import com.cinecraze.free.R;
-import com.cinecraze.free.adapters.ItemRecyclerAdapter;
-import com.cinecraze.free.models.ContentResponse;
-import com.cinecraze.free.models.Entry;
-import com.cinecraze.free.network.ApiClient;
 import com.cinecraze.free.network.ApiService;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.List;
