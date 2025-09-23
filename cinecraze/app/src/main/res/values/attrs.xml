@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="BubbleNavigationConstraintView">
+        <attr name="bnc_mode" format="enum">
+            <enum name="spread" value="0"/>
+            <enum name="inside" value="1"/>
+            <enum name="packed" value="2"/>
+        </attr>
+        <attr name="bnc_active_color" format="color" />
+        <attr name="bnc_inactive_color" format="color" />
+        <attr name="bnc_icon_size" format="dimension" />
+        <attr name="bnc_text_size" format="dimension" />
+        <attr name="bnc_badge_text_color" format="color" />
+    </declare-styleable>
+</resources>
