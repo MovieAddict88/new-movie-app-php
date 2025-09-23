@@ -22,14 +22,27 @@ $conn->select_db(DB_NAME);
 
 // --- Table Creation Queries ---
 
-// Users table for admin login
-$sql_users = "
-CREATE TABLE IF NOT EXISTS `users` (
+// Admin users table
+$sql_admin_users = "
+CREATE TABLE IF NOT EXISTS `admin_users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
   `password` varchar(255) NOT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
+
+// App users table
+$sql_app_users = "
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `username` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `username` (`username`),
+  UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
 
 // Settings table for admin panel configurations
@@ -173,7 +186,8 @@ CREATE TABLE IF NOT EXISTS `interactions` (
 
 // Array of table creation queries
 $tables = [
-    'users' => $sql_users,
+    'admin_users' => $sql_admin_users,
+    'users' => $sql_app_users,
     'settings' => $sql_settings,
     'movies' => $sql_movies,
     'tv_series' => $sql_tv_series,
@@ -198,9 +212,9 @@ foreach ($tables as $tableName => $sql) {
 // --- Initial Data Seeding ---
 
 // Check if admin user exists, if not, insert the default one
-$result = $conn->query("SELECT id FROM `users` WHERE username = '" . ADMIN_USERNAME . "'");
+$result = $conn->query("SELECT id FROM `admin_users` WHERE username = '" . ADMIN_USERNAME . "'");
 if ($result->num_rows == 0) {
-    $sql_insert_admin = "INSERT INTO `users` (username, password) VALUES ('" . ADMIN_USERNAME . "', '" . ADMIN_PASSWORD_HASH . "')";
+    $sql_insert_admin = "INSERT INTO `admin_users` (username, password) VALUES ('" . ADMIN_USERNAME . "', '" . ADMIN_PASSWORD_HASH . "')";
     if ($conn->query($sql_insert_admin) === TRUE) {
         echo "Default admin user created successfully.<br>";
     } else {

@@ -9,6 +9,7 @@ android {
     defaultConfig {
         applicationId "com.cinecraze.free"
         minSdk 21
+        buildConfigField "String", "BASE_URL", "\"${BASE_URL}\""
         targetSdk 34
         versionCode 1
         versionName "1.0"
@@ -38,6 +39,9 @@ android {
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildFeatures {
+        buildConfig true
     }
 }
 
@@ -70,4 +74,6 @@ dependencies {
     
     // SwipeRefreshLayout for pull-to-refresh functionality
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation files('libs/bubblenavigation.aar')
+    implementation 'com.google.android.gms:play-services-ads:22.0.0'
 }

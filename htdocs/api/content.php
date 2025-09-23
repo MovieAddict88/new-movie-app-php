@@ -16,6 +16,9 @@ $offset = ($page - 1) * $limit;
 
 $sort = isset($_GET['sort']) ? $_GET['sort'] : 'newest';
 $type_filter = isset($_GET['type']) ? $_GET['type'] : 'all';
+$search_query = isset($_GET['search']) ? $_GET['search'] : '';
+$content_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+$ids = isset($_GET['ids']) ? $_GET['ids'] : '';
 // Genre/Country/Year filters can be added here later
 
 // --- Build WHERE clause for filtering ---
@@ -27,6 +30,26 @@ if ($type_filter !== 'all') {
     $where_conditions[] = "content_type = ?";
     $params[] = $type_filter;
     $param_types .= 's';
+}
+
+if (!empty($search_query)) {
+    $where_conditions[] = "title LIKE ?";
+    $params[] = "%" . $search_query . "%";
+    $param_types .= 's';
+}
+
+if ($content_id > 0) {
+    $where_conditions[] = "id = ?";
+    $params[] = $content_id;
+    $param_types .= 'i';
+}
+
+if (!empty($ids)) {
+    $id_list = explode(',', $ids);
+    $id_placeholders = implode(',', array_fill(0, count($id_list), '?'));
+    $where_conditions[] = "id IN ({$id_placeholders})";
+    $params = array_merge($params, $id_list);
+    $param_types .= str_repeat('i', count($id_list));
 }
 
 $where_sql = '';
