@@ -70,4 +70,12 @@ dependencies {
     
     // SwipeRefreshLayout for pull-to-refresh functionality
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // ViewPager2 for swiping between tabs
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+
+    // Lifecycle components
+    implementation "androidx.lifecycle:lifecycle-viewmodel:2.7.0"
+    implementation "androidx.lifecycle:lifecycle-livedata:2.7.0"
+    annotationProcessor "androidx.lifecycle:lifecycle-compiler:2.7.0"
 }
