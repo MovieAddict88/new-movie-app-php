@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.MainActivity">
+
+    <FrameLayout
+        android:id="@+id/frame_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/bubbleNavigation"
+        android:animateLayoutChanges="true" />
+
+    <com.gauravk.bubblenavigation.BubbleNavigationLayout
+        android:id="@+id/bubbleNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@color/colorPrimary"
+        android:elevation="8dp"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        app:bn_active_color="@color/white"
+        app:bn_badge_text_color="@color/white"
+        app:bn_icon_size="24dp"
+        app:bn_inactive_color="@color/black"
+        app:bn_text_size="12sp"
+        app:bn_title_padding="6dp">
+
+        <com.gauravk.bubblenavigation.BubbleToggleView
+            android:id="@+id/action_movies"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:bt_active_color="@color/black"
+            app:bt_color="@color/black"
+            app:bt_icon="@drawable/ic_movie"
+            app:bt_shape="@drawable/bg_nav_item"
+            app:bt_title="@string/movies" />
+
+        <com.gauravk.bubblenavigation.BubbleToggleView
+            android:id="@+id/action_series"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:bt_active_color="@color/black"
+            app:bt_color="@color/black"
+            app:bt_icon="@drawable/ic_series"
+            app:bt_shape="@drawable/bg_nav_item"
+            app:bt_title="@string/series" />
+
+        <com.gauravk.bubblenavigation.BubbleToggleView
+            android:id="@+id/action_tv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:bt_active_color="@color/black"
+            app:bt_color="@color/black"
+            app:bt_icon="@drawable/ic_tv"
+            app:bt_shape="@drawable/bg_nav_item"
+            app:bt_title="@string/live_tv" />
+    </com.gauravk.bubblenavigation.BubbleNavigationLayout>
+</RelativeLayout>
