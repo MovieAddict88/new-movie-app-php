@@ -9,9 +9,11 @@ import android.widget.Toast;
 
 import com.cinecraze.free.models.LoginRequest;
 import com.cinecraze.free.models.LoginResponse;
+import com.cinecraze.free.models.ErrorResponse;
 import com.cinecraze.free.network.ApiClient;
 import com.cinecraze.free.network.ApiService;
 import android.content.Intent;
+import com.google.gson.Gson;
 
 import com.cinecraze.free.room.UserDatabase;
 import com.cinecraze.free.room.UserEntity;
@@ -67,7 +69,13 @@ public class LoginActivity extends AppCompatActivity {
                     startActivity(new Intent(LoginActivity.this, MainActivity.class));
                     finish();
                 } else {
-                    Toast.makeText(LoginActivity.this, "Login failed: " + response.message(), Toast.LENGTH_SHORT).show();
+                    try {
+                        Gson gson = new Gson();
+                        ErrorResponse errorResponse = gson.fromJson(response.errorBody().string(), ErrorResponse.class);
+                        Toast.makeText(LoginActivity.this, "Login failed: " + errorResponse.getMessage(), Toast.LENGTH_LONG).show();
+                    } catch (Exception e) {
+                        Toast.makeText(LoginActivity.this, "Login failed: " + response.message(), Toast.LENGTH_SHORT).show();
+                    }
                 }
             }
 

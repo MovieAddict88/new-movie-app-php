@@ -2,9 +2,14 @@
 header('Content-Type: application/json');
 require_once '../includes/config.php';
 
-$conn = db_connect();
+// Set a custom error handler
+set_error_handler(function($severity, $message, $file, $line) {
+    throw new ErrorException($message, 0, $severity, $file, $line);
+});
 
-$input = json_decode(file_get_contents('php://input'), true);
+try {
+    $conn = db_connect();
+    $input = json_decode(file_get_contents('php://input'), true);
 
 if (!$input || !isset($input['action'])) {
     http_response_code(400);
@@ -70,4 +75,13 @@ if ($action === 'register') {
 }
 
 $conn->close();
+
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo json_encode([
+        'status' => 'error',
+        'message' => 'An internal server error occurred.',
+        'error_details' => $e->getMessage() // Uncomment for debugging
+    ]);
+}
 ?>
