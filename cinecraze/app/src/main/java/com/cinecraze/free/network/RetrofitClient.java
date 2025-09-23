@@ -7,8 +7,7 @@ import okhttp3.logging.HttpLoggingInterceptor;
 
 public class RetrofitClient {
 
-    // TODO: Move this to a more secure and flexible location, like build.gradle or a constants file.
-    private static final String BASE_URL = "http://cinecraze.infinityfreeapp.com/";
+    private static final String BASE_URL = "https://moviefcs.infinityfreeapp.com/";
     private static Retrofit retrofit = null;
 
     public static ApiService getApiService() {

@@ -8,7 +8,6 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.cinecraze.free.R;
-
 import com.cinecraze.free.utils.SessionManager;
 
 public class WelcomeActivity extends AppCompatActivity {
@@ -34,30 +33,21 @@ public class WelcomeActivity extends AppCompatActivity {
         Button registerButton = findViewById(R.id.register_button);
         Button guestButton = findViewById(R.id.guest_button);
 
-        loginButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(WelcomeActivity.this, LoginActivity.class);
-                startActivity(intent);
-            }
+        loginButton.setOnClickListener(v -> {
+            Intent intent = new Intent(WelcomeActivity.this, LoginActivity.class);
+            startActivity(intent);
         });
 
-        registerButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(WelcomeActivity.this, RegisterActivity.class);
-                startActivity(intent);
-            }
+        registerButton.setOnClickListener(v -> {
+            Intent intent = new Intent(WelcomeActivity.this, RegisterActivity.class);
+            startActivity(intent);
         });
 
-        guestButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(WelcomeActivity.this, MainActivity.class);
-                intent.putExtra("IS_GUEST", true);
-                startActivity(intent);
-                finish();
-            }
+        guestButton.setOnClickListener(v -> {
+            Intent intent = new Intent(WelcomeActivity.this, MainActivity.class);
+            intent.putExtra("IS_GUEST", true);
+            startActivity(intent);
+            finish();
         });
     }
 }
