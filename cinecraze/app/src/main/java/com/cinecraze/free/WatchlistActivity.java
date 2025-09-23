@@ -14,11 +14,18 @@ import android.text.TextUtils;
 import com.cinecraze.free.adapters.ItemRecyclerAdapter;
 import com.cinecraze.free.models.Entry;
 import com.cinecraze.free.room.UserDatabase;
+import com.cinecraze.free.models.ContentResponse;
+import com.cinecraze.free.network.ApiClient;
+import com.cinecraze.free.network.ApiService;
 import com.cinecraze.free.room.WatchlistItem;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executors;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class WatchlistActivity extends AppCompatActivity {
 

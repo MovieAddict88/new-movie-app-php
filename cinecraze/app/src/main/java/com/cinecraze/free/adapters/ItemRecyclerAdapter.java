@@ -14,6 +14,8 @@ import android.content.Intent;
 import android.widget.ImageButton;
 
 import com.bumptech.glide.Glide;
+import com.cinecraze.free.App;
+import com.cinecraze.free.PlayerActivity;
 import com.cinecraze.free.R;
 import com.cinecraze.free.models.Entry;
 import com.cinecraze.free.models.InteractionRequest;

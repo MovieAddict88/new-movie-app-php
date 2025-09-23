@@ -31,8 +31,5 @@ public interface ApiService {
     Call<Void> likeContent(@Body com.cinecraze.free.models.InteractionRequest request);
 
     @GET("api/content.php")
-    Call<ContentResponse> getContentById(@Query("id") int id, @Query("type") String type);
-
-    @GET("api/content.php")
     Call<ContentResponse> getWatchlistItems(@Query("ids") String ids, @Query("type") String type);
 }
