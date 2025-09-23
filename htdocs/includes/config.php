@@ -28,14 +28,13 @@ error_reporting(E_ALL);
  * @return mysqli|false
  */
 function db_connect() {
-    $conn = new mysqli(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
-
-    if ($conn->connect_error) {
-        // In a real application, you'd want to handle this more gracefully
-        // and not expose detailed error messages.
-        die("Connection failed: " . $conn->connect_error);
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    try {
+        $conn = new mysqli(DB_HOST, DB_USERNAME, DB_PASSWORD, DB_NAME);
+        $conn->set_charset("utf8mb4");
+        return $conn;
+    } catch (mysqli_sql_exception $e) {
+        throw new mysqli_sql_exception($e->getMessage(), $e->getCode());
     }
-
-    return $conn;
 }
 ?>

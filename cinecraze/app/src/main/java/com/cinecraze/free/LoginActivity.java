@@ -53,6 +53,13 @@ public class LoginActivity extends AppCompatActivity {
                 loginUser(email, password);
             }
         });
+
+        findViewById(R.id.register_text).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
+            }
+        });
     }
 
     private void loginUser(String email, String password) {

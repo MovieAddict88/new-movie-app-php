@@ -65,7 +65,13 @@ public class RegisterActivity extends AppCompatActivity {
                     startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
                     finish();
                 } else {
-                    Toast.makeText(RegisterActivity.this, "Registration failed: " + response.message(), Toast.LENGTH_SHORT).show();
+                    try {
+                        Gson gson = new Gson();
+                        com.cinecraze.free.models.ErrorResponse errorResponse = gson.fromJson(response.errorBody().string(), com.cinecraze.free.models.ErrorResponse.class);
+                        Toast.makeText(RegisterActivity.this, "Registration failed: " + errorResponse.getMessage(), Toast.LENGTH_LONG).show();
+                    } catch (Exception e) {
+                        Toast.makeText(RegisterActivity.this, "Registration failed: " + response.message(), Toast.LENGTH_SHORT).show();
+                    }
                 }
             }
 
