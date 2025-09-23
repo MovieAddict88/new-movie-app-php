@@ -70,4 +70,7 @@ dependencies {
     
     // SwipeRefreshLayout for pull-to-refresh functionality
     implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+
+    // ViewPager2 for swipeable fragments
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
 }
