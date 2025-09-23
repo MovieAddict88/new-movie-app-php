@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="4dp"
+    app:cardBackgroundColor="@color/surface_dark"
     app:cardCornerRadius="8dp"
     app:cardElevation="4dp">
 
@@ -17,7 +18,7 @@
             android:layout_width="match_parent"
             android:layout_height="180dp"
             android:scaleType="centerCrop"
-            android:src="@color/purple_200" />
+            android:src="@color/surface_dark" />
 
         <TextView
             android:id="@+id/item_title"
@@ -27,6 +28,7 @@
             android:text="Movie Title"
             android:maxLines="1"
             android:ellipsize="end"
+            android:textColor="@color/text_primary"
             android:textAppearance="?attr/textAppearanceBody2" />
 
     </LinearLayout>

@@ -17,14 +17,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@color/white"
+        android:background="@color/surface_dark"
         android:elevation="8dp"
         android:padding="12dp"
         app:bnc_mode="inside"
         app:bnc_icon_size="24dp"
         app:bnc_text_size="12sp"
-        app:bnc_active_color="@color/purple_500"
-        app:bnc_inactive_color="@color/black"
+        app:bnc_active_color="@color/accent_red"
+        app:bnc_inactive_color="@color/text_secondary"
         app:bnc_badge_text_color="@color/white">
 
         <com.gauravk.bubblenavigation.BubbleToggleView
