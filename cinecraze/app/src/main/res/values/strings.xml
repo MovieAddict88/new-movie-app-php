@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CineCraze</string>
+    <string name="movies">Movies</string>
+    <string name="series">Series</string>
+    <string name="live_tv">Live TV</string>
+</resources>
