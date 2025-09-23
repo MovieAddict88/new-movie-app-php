@@ -7,10 +7,8 @@ import okhttp3.logging.HttpLoggingInterceptor;
 
 public class RetrofitClient {
 
-    // IMPORTANT: This URL will likely need to be changed for testing.
-    // For emulator, it might be "http://10.0.2.2/cinecraze/api/"
-    // For a physical device, it would be "http://<YOUR_COMPUTER_IP>/cinecraze/api/"
-    private static final String BASE_URL = "http://localhost/cinecraze/";
+    // The live BASE_URL for the production API.
+    private static final String BASE_URL = "https://moviefcs.infinityfreeapp.com/";
 
     private static Retrofit retrofit = null;
 
